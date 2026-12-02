@@ -1,0 +1,752 @@
+{
+  "format": 1,
+  "packages": {
+    "vulkan-x64": {
+      "archive": "vulkan-x64.zip",
+      "sha256": "a7d93b83600b0b43280b79b9cf1eea00af9874046521123e0dfac808a94864c6",
+      "size": 1375746,
+      "executable": "Vlither-1.7-Vulkan-x64.exe",
+      "files": [
+        {
+          "path": "app/res/fonts/Poppins-Bold.ttf",
+          "size": 153944,
+          "sha256": "7219547ee25334cbac0fe4b3acf0bf631e48ebb622c71af038edaaa652c60875"
+        },
+        {
+          "path": "app/res/fonts/Poppins-Regular.ttf",
+          "size": 158240,
+          "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 2808,
+          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
+        },
+        {
+          "path": "app/res/textures/background.jpg",
+          "size": 73534,
+          "sha256": "149705f98d54da6efd844bea3b59fe9b387009568e643ff1f6046d754083511b"
+        },
+        {
+          "path": "app/res/textures/font_sheet.png",
+          "size": 2223,
+          "sha256": "dce2295906f15e85537959a893bb015f4fdbafb360a5a879a552efef38325384"
+        },
+        {
+          "path": "app/res/textures/icon_l.png",
+          "size": 933,
+          "sha256": "fb41881d185873a73b95a6628869568aa063ab235f14c6e47e32eb453729c737"
+        },
+        {
+          "path": "app/res/textures/icon_m.png",
+          "size": 716,
+          "sha256": "281030e143d43250540e7e658111711b49bed999f4f39460e6fd4d29e79a94b8"
+        },
+        {
+          "path": "app/res/textures/icon_s.png",
+          "size": 480,
+          "sha256": "40748013f9e03d3fb9254dff353659453378b906c66102043c25ec1eecdda754"
+        },
+        {
+          "path": "app/res/textures/logo.png",
+          "size": 4335,
+          "sha256": "21cc3f142c78aa76895d03c7496402e911d5b9bd3b9861ed568de1d3374ed625"
+        },
+        {
+          "path": "app/res/textures/sprite_sheet.png",
+          "size": 7445,
+          "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
+          "path": "LICENSE",
+          "size": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "Vlither-1.7-Vulkan-x64.exe",
+          "size": 2419200,
+          "sha256": "522efc1388df83057ff5bf6886275c8a9ab15e4850913d4924783f2ebba5607e"
+        },
+        {
+          "path": "licenses/cimgui.txt",
+          "size": 1081,
+          "sha256": "cf6a4390b1ae5b4dfbc79a4ab33c58852db4f17b3f5c6d9300f278050223884d"
+        },
+        {
+          "path": "licenses/DearImGui.txt",
+          "size": 1083,
+          "sha256": "0ebf8feb061536bdebd7c6a365b64808ae3479048b1c44113e19037680c5f2be"
+        },
+        {
+          "path": "licenses/GCC-runtime.txt",
+          "size": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        },
+        {
+          "path": "licenses/GLFW.txt",
+          "size": 903,
+          "sha256": "f6ffd11251b457bfe6627c0c8e2fe6f99dec9f4b175c9f578e5c35d69bae5065"
+        },
+        {
+          "path": "licenses/Mongoose.txt",
+          "size": 731,
+          "sha256": "7e2bc5dabbc27b431a530540161ba860906f12109d4b84b1e4bc8879f1afc3bc"
+        },
+        {
+          "path": "licenses/Poppins-OFL.txt",
+          "size": 4385,
+          "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+        },
+        {
+          "path": "licenses/stb.txt",
+          "size": 2510,
+          "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+        },
+        {
+          "path": "licenses/VMA.txt",
+          "size": 1118,
+          "sha256": "1ad2705608889ce14d5804059c5d64dedabe73b6c5c32b90f0e5ead2766a1496"
+        },
+        {
+          "path": "licenses/winpthreads.txt",
+          "size": 2883,
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "path": "licenses/zlib.txt",
+          "size": 1002,
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        }
+      ]
+    },
+    "vulkan-x86": {
+      "archive": "vulkan-x86.zip",
+      "sha256": "fff021566cec141bc704497f847dd5626b52f8b368f850c9a66230c525380a91",
+      "size": 2496721,
+      "executable": "Vlither-1.7-Vulkan-x86.exe",
+      "files": [
+        {
+          "path": "app/res/fonts/Poppins-Bold.ttf",
+          "size": 153944,
+          "sha256": "7219547ee25334cbac0fe4b3acf0bf631e48ebb622c71af038edaaa652c60875"
+        },
+        {
+          "path": "app/res/fonts/Poppins-Regular.ttf",
+          "size": 158240,
+          "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 2808,
+          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
+        },
+        {
+          "path": "app/res/textures/background.jpg",
+          "size": 73534,
+          "sha256": "149705f98d54da6efd844bea3b59fe9b387009568e643ff1f6046d754083511b"
+        },
+        {
+          "path": "app/res/textures/font_sheet.png",
+          "size": 2223,
+          "sha256": "dce2295906f15e85537959a893bb015f4fdbafb360a5a879a552efef38325384"
+        },
+        {
+          "path": "app/res/textures/icon_l.png",
+          "size": 933,
+          "sha256": "fb41881d185873a73b95a6628869568aa063ab235f14c6e47e32eb453729c737"
+        },
+        {
+          "path": "app/res/textures/icon_m.png",
+          "size": 716,
+          "sha256": "281030e143d43250540e7e658111711b49bed999f4f39460e6fd4d29e79a94b8"
+        },
+        {
+          "path": "app/res/textures/icon_s.png",
+          "size": 480,
+          "sha256": "40748013f9e03d3fb9254dff353659453378b906c66102043c25ec1eecdda754"
+        },
+        {
+          "path": "app/res/textures/logo.png",
+          "size": 4335,
+          "sha256": "21cc3f142c78aa76895d03c7496402e911d5b9bd3b9861ed568de1d3374ed625"
+        },
+        {
+          "path": "app/res/textures/sprite_sheet.png",
+          "size": 7445,
+          "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
+          "path": "libgcc_s_dw2-1.dll",
+          "size": 201149,
+          "sha256": "ef0edf5009eb623d2c8da814c1a85af18d39615dc27ce6d1e46b37992d3c2eca"
+        },
+        {
+          "path": "libstdc++-6.dll",
+          "size": 2830206,
+          "sha256": "cfe8a2dec209ac4d7daa1ea7eb21e62e83bb98faf1ca0e02235bfc81bc661840"
+        },
+        {
+          "path": "libwinpthread-1.dll",
+          "size": 84255,
+          "sha256": "04578a232e3e2d254c6f42d850bdebc10819387eb6fe774eab4fb0d2be5a9b3c"
+        },
+        {
+          "path": "LICENSE",
+          "size": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "Vlither-1.7-Vulkan-x86.exe",
+          "size": 2500608,
+          "sha256": "fb2c855e454a3ae35a14291deb0f6916720289495d727334c37d4319e284537e"
+        },
+        {
+          "path": "licenses/cimgui.txt",
+          "size": 1081,
+          "sha256": "cf6a4390b1ae5b4dfbc79a4ab33c58852db4f17b3f5c6d9300f278050223884d"
+        },
+        {
+          "path": "licenses/DearImGui.txt",
+          "size": 1083,
+          "sha256": "0ebf8feb061536bdebd7c6a365b64808ae3479048b1c44113e19037680c5f2be"
+        },
+        {
+          "path": "licenses/GCC-runtime.txt",
+          "size": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        },
+        {
+          "path": "licenses/GLFW.txt",
+          "size": 903,
+          "sha256": "f6ffd11251b457bfe6627c0c8e2fe6f99dec9f4b175c9f578e5c35d69bae5065"
+        },
+        {
+          "path": "licenses/Mongoose.txt",
+          "size": 731,
+          "sha256": "7e2bc5dabbc27b431a530540161ba860906f12109d4b84b1e4bc8879f1afc3bc"
+        },
+        {
+          "path": "licenses/Poppins-OFL.txt",
+          "size": 4385,
+          "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+        },
+        {
+          "path": "licenses/stb.txt",
+          "size": 2510,
+          "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+        },
+        {
+          "path": "licenses/VMA.txt",
+          "size": 1118,
+          "sha256": "1ad2705608889ce14d5804059c5d64dedabe73b6c5c32b90f0e5ead2766a1496"
+        },
+        {
+          "path": "licenses/winpthreads.txt",
+          "size": 2883,
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "path": "licenses/zlib.txt",
+          "size": 1002,
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        }
+      ]
+    },
+    "directx11-x64": {
+      "archive": "directx11-x64.zip",
+      "sha256": "fd7a65478a7582cc02ffa6e55e064bbcf116438c3ae893a6038d15b9d74db2c4",
+      "size": 1284434,
+      "executable": "Vlither-1.7-DirectX11-x64.exe",
+      "files": [
+        {
+          "path": "app/res/fonts/Poppins-Bold.ttf",
+          "size": 153944,
+          "sha256": "7219547ee25334cbac0fe4b3acf0bf631e48ebb622c71af038edaaa652c60875"
+        },
+        {
+          "path": "app/res/fonts/Poppins-Regular.ttf",
+          "size": 158240,
+          "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 2808,
+          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
+        },
+        {
+          "path": "app/res/textures/background.jpg",
+          "size": 73534,
+          "sha256": "149705f98d54da6efd844bea3b59fe9b387009568e643ff1f6046d754083511b"
+        },
+        {
+          "path": "app/res/textures/font_sheet.png",
+          "size": 2223,
+          "sha256": "dce2295906f15e85537959a893bb015f4fdbafb360a5a879a552efef38325384"
+        },
+        {
+          "path": "app/res/textures/icon_l.png",
+          "size": 933,
+          "sha256": "fb41881d185873a73b95a6628869568aa063ab235f14c6e47e32eb453729c737"
+        },
+        {
+          "path": "app/res/textures/icon_m.png",
+          "size": 716,
+          "sha256": "281030e143d43250540e7e658111711b49bed999f4f39460e6fd4d29e79a94b8"
+        },
+        {
+          "path": "app/res/textures/icon_s.png",
+          "size": 480,
+          "sha256": "40748013f9e03d3fb9254dff353659453378b906c66102043c25ec1eecdda754"
+        },
+        {
+          "path": "app/res/textures/logo.png",
+          "size": 4335,
+          "sha256": "21cc3f142c78aa76895d03c7496402e911d5b9bd3b9861ed568de1d3374ed625"
+        },
+        {
+          "path": "app/res/textures/sprite_sheet.png",
+          "size": 7445,
+          "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
+          "path": "LICENSE",
+          "size": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "Vlither-1.7-DirectX11-x64.exe",
+          "size": 2243072,
+          "sha256": "2312ef1632353bc61a2f9c7ffcc7b337d2d0605d9547c7257bf1b3bef12c7d73"
+        },
+        {
+          "path": "licenses/cimgui.txt",
+          "size": 1081,
+          "sha256": "cf6a4390b1ae5b4dfbc79a4ab33c58852db4f17b3f5c6d9300f278050223884d"
+        },
+        {
+          "path": "licenses/DearImGui.txt",
+          "size": 1083,
+          "sha256": "0ebf8feb061536bdebd7c6a365b64808ae3479048b1c44113e19037680c5f2be"
+        },
+        {
+          "path": "licenses/GCC-runtime.txt",
+          "size": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        },
+        {
+          "path": "licenses/GLFW.txt",
+          "size": 903,
+          "sha256": "f6ffd11251b457bfe6627c0c8e2fe6f99dec9f4b175c9f578e5c35d69bae5065"
+        },
+        {
+          "path": "licenses/Mongoose.txt",
+          "size": 731,
+          "sha256": "7e2bc5dabbc27b431a530540161ba860906f12109d4b84b1e4bc8879f1afc3bc"
+        },
+        {
+          "path": "licenses/Poppins-OFL.txt",
+          "size": 4385,
+          "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+        },
+        {
+          "path": "licenses/stb.txt",
+          "size": 2510,
+          "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+        },
+        {
+          "path": "licenses/VMA.txt",
+          "size": 1118,
+          "sha256": "1ad2705608889ce14d5804059c5d64dedabe73b6c5c32b90f0e5ead2766a1496"
+        },
+        {
+          "path": "licenses/winpthreads.txt",
+          "size": 2883,
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "path": "licenses/zlib.txt",
+          "size": 1002,
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        }
+      ]
+    },
+    "directx11-x86": {
+      "archive": "directx11-x86.zip",
+      "sha256": "6b00c639e55a593445e4a455e7de49425da8829653e07070d6d8d7e87ac1c51a",
+      "size": 1327835,
+      "executable": "Vlither-1.7-DirectX11-x86.exe",
+      "files": [
+        {
+          "path": "app/res/fonts/Poppins-Bold.ttf",
+          "size": 153944,
+          "sha256": "7219547ee25334cbac0fe4b3acf0bf631e48ebb622c71af038edaaa652c60875"
+        },
+        {
+          "path": "app/res/fonts/Poppins-Regular.ttf",
+          "size": 158240,
+          "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 2808,
+          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
+        },
+        {
+          "path": "app/res/textures/background.jpg",
+          "size": 73534,
+          "sha256": "149705f98d54da6efd844bea3b59fe9b387009568e643ff1f6046d754083511b"
+        },
+        {
+          "path": "app/res/textures/font_sheet.png",
+          "size": 2223,
+          "sha256": "dce2295906f15e85537959a893bb015f4fdbafb360a5a879a552efef38325384"
+        },
+        {
+          "path": "app/res/textures/icon_l.png",
+          "size": 933,
+          "sha256": "fb41881d185873a73b95a6628869568aa063ab235f14c6e47e32eb453729c737"
+        },
+        {
+          "path": "app/res/textures/icon_m.png",
+          "size": 716,
+          "sha256": "281030e143d43250540e7e658111711b49bed999f4f39460e6fd4d29e79a94b8"
+        },
+        {
+          "path": "app/res/textures/icon_s.png",
+          "size": 480,
+          "sha256": "40748013f9e03d3fb9254dff353659453378b906c66102043c25ec1eecdda754"
+        },
+        {
+          "path": "app/res/textures/logo.png",
+          "size": 4335,
+          "sha256": "21cc3f142c78aa76895d03c7496402e911d5b9bd3b9861ed568de1d3374ed625"
+        },
+        {
+          "path": "app/res/textures/sprite_sheet.png",
+          "size": 7445,
+          "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
+          "path": "LICENSE",
+          "size": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+        },
+        {
+          "path": "Vlither-1.7-DirectX11-x86.exe",
+          "size": 2457600,
+          "sha256": "cee4ca404f0266f95caf1087ab3140acee3527ff60b489bd962a5e8532ccef9c"
+        },
+        {
+          "path": "licenses/cimgui.txt",
+          "size": 1081,
+          "sha256": "cf6a4390b1ae5b4dfbc79a4ab33c58852db4f17b3f5c6d9300f278050223884d"
+        },
+        {
+          "path": "licenses/DearImGui.txt",
+          "size": 1083,
+          "sha256": "0ebf8feb061536bdebd7c6a365b64808ae3479048b1c44113e19037680c5f2be"
+        },
+        {
+          "path": "licenses/GCC-runtime.txt",
+          "size": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+        },
+        {
+          "path": "licenses/GLFW.txt",
+          "size": 903,
+          "sha256": "f6ffd11251b457bfe6627c0c8e2fe6f99dec9f4b175c9f578e5c35d69bae5065"
+        },
+        {
+          "path": "licenses/Mongoose.txt",
+          "size": 731,
+          "sha256": "7e2bc5dabbc27b431a530540161ba860906f12109d4b84b1e4bc8879f1afc3bc"
+        },
+        {
+          "path": "licenses/Poppins-OFL.txt",
+          "size": 4385,
+          "sha256": "6be04893d770899a015649c7aa3b582f871b272f8747a92b78b17c3e5c8b2573"
+        },
+        {
+          "path": "licenses/stb.txt",
+          "size": 2510,
+          "sha256": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+        },
+        {
+          "path": "licenses/VMA.txt",
+          "size": 1118,
+          "sha256": "1ad2705608889ce14d5804059c5d64dedabe73b6c5c32b90f0e5ead2766a1496"
+        },
+        {
+          "path": "licenses/winpthreads.txt",
+          "size": 2883,
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177"
+        },
+        {
+          "path": "licenses/zlib.txt",
+          "size": 1002,
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+        }
+      ]
+    }
+  }
+}
