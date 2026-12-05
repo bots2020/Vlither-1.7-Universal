@@ -32,6 +32,7 @@ struct RenderData {
     std::vector<sprite_instance> backgrounds, sprite_items; std::vector<ig_text_instance> texts;
     std::vector<mm_instance> maps; std::vector<unsigned char> map_data; int map_size = 0;
     bool imgui = false;
+    bool has_simple_boost = false;
     ~RenderData() {
         if(imgui) { ImGui_ImplDX11_Shutdown(); ImGui_ImplGlfw_Shutdown(); ImGui::DestroyContext(); }
         if(map_srv) map_srv->Release(); if(map) map->Release(); if(nearest) nearest->Release(); if(linear) linear->Release();
@@ -120,14 +121,14 @@ void renderer_start_imgui_frame(renderer *) { ImGui_ImplDX11_NewFrame(); ImGui_I
 void renderer_push_bg(renderer *r, const sprite_instance *v) { data(r)->backgrounds.push_back(*v); r->bg_renderer->instance_count++; }
 void renderer_push_bd(renderer *r, const bd_instance *v) { data(r)->bds.push_back(*v); r->bd_renderer->instance_count++; }
 void renderer_push_food(renderer *r, const food_instance *v) { data(r)->foods.push_back(*v); r->food_renderer->instance_count++; }
-void renderer_push_bp(renderer *r, const bp_instance *v) { data(r)->bps.push_back(*v); r->bp_renderer->instance_count++; }
+void renderer_push_bp(renderer *r, const bp_instance *v) { data(r)->bps.push_back(*v); if (v->shadow > 1.5f) data(r)->has_simple_boost = true; r->bp_renderer->instance_count++; }
 void renderer_push_sprite(renderer *r, const sprite_instance *v) { data(r)->sprite_items.push_back(*v); r->sprite_renderer->instance_count++; }
 void renderer_push_mm(renderer *r, const mm_instance *v, int size) { if(size<0 || size>512) return; data(r)->maps.push_back(*v); data(r)->map_size=size; r->mm_renderer->instance_count++; }
 void renderer_set_map_data(renderer *r, const uint8_t *v) { RenderData *d=data(r); d->map_data.assign(v,v+(size_t)d->map_size*d->map_size); }
 void renderer_push_text(renderer *r, const char *str, const ig_vec3 *transform, const ig_vec4 *color, ig_vec3 *out) {
     *out=*transform; while(*str) { ig_text_instance item = {}; item.transform=*out; item.uv_rect.x=((*str-32)%10)/10.0f; item.uv_rect.y=((*str-32)/10)/10.0f; item.uv_rect.z=item.uv_rect.w=0.1f; item.color=*color; data(r)->texts.push_back(item); out->x+=transform->z+transform->z/7; ++str; r->text_renderer->instance_count++; }
 }
-template<typename T> static void draw(RenderData *d, Pipeline &p, std::vector<T> &items, ID3D11ShaderResourceView *texture, ID3D11SamplerState *sampler, bool additive=false) {
+template<typename T> static void draw(RenderData *d, Pipeline &p, std::vector<T> &items, ID3D11ShaderResourceView *texture, ID3D11SamplerState *sampler, bool additive=false, bool split_boost=false) {
     if(items.empty()) return; size_t bytes=items.size()*sizeof(T);
     if(bytes>p.capacity) {
         size_t capacity=bytes+bytes/2+256; if(capacity>UINT_MAX) return;
@@ -142,7 +143,17 @@ template<typename T> static void draw(RenderData *d, Pipeline &p, std::vector<T>
     d->ctx->VSSetShader(p.vs,nullptr,0); d->ctx->PSSetShader(p.ps,nullptr,0); d->ctx->PSSetShaderResources(0,1,&texture); d->ctx->PSSetSamplers(0,1,&sampler);
     d->ctx->OMSetBlendState(additive?d->additive:d->blend,nullptr,0xffffffff);
     d->ctx->IASetIndexBuffer(d->indices, DXGI_FORMAT_R16_UINT, 0);
-    d->ctx->DrawIndexedInstanced(4,(UINT)items.size(),0,0,0);
+	if (split_boost) {
+		const bp_instance *instances = reinterpret_cast<const bp_instance*>(items.data());
+		for (size_t start = 0; start < items.size();) {
+			bool glow = instances[start].shadow > 1.5f;
+			size_t end = start + 1;
+			while (end < items.size() && (instances[end].shadow > 1.5f) == glow) ++end;
+			d->ctx->OMSetBlendState(glow ? d->additive : d->blend, nullptr, 0xffffffff);
+			d->ctx->DrawIndexedInstanced(4, (UINT)(end - start), 0, 0, (UINT)start);
+			start = end;
+		}
+	} else d->ctx->DrawIndexedInstanced(4,(UINT)items.size(),0,0,0);
     items.clear();
 }
 void renderer_flush(renderer *r) {
@@ -157,7 +168,7 @@ void renderer_flush(renderer *r) {
     if (d->device->GetFeatureLevel() == D3D_FEATURE_LEVEL_9_3) projection[10]=0;
     d->ctx->UpdateSubresource(d->constant,0,nullptr,projection,0,0); d->ctx->VSSetConstantBuffers(0,1,&d->constant);
     if(d->map_size>0 && d->map_data.size()==(size_t)d->map_size*d->map_size) { D3D11_BOX box={0,0,0,(UINT)d->map_size,(UINT)d->map_size,1}; ID3D11ShaderResourceView *null_srv=nullptr; d->ctx->PSSetShaderResources(0,1,&null_srv); d->ctx->UpdateSubresource(d->map,0,&box,d->map_data.data(),d->map_size,0); d->map_data.clear(); }
-    draw(d,d->sprite,d->backgrounds,d->bg,d->linear); draw(d,d->food,d->foods,nullptr,d->nearest,true); draw(d,d->bp,d->bps,nullptr,d->nearest);
+    draw(d,d->sprite,d->backgrounds,d->bg,d->linear); draw(d,d->food,d->foods,nullptr,d->nearest,true); draw(d,d->bp,d->bps,nullptr,d->nearest,false,d->has_simple_boost); d->has_simple_boost = false;
     draw(d,d->bd,d->bds,nullptr,d->nearest); draw(d,d->mm,d->maps,d->map_srv,d->nearest); draw(d,d->sprite,d->sprite_items,d->sprites,d->linear); draw(d,d->text,d->texts,d->font,d->nearest);
     r->bg_renderer->instance_count=r->food_renderer->instance_count=r->bp_renderer->instance_count=r->bd_renderer->instance_count=r->mm_renderer->instance_count=r->sprite_renderer->instance_count=r->text_renderer->instance_count=0;
     ImGui::Render(); ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());

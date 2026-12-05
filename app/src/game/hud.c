@@ -181,12 +181,21 @@ void hud(game* g, const input_data* input_data) {
 
 	igSetCursorPosX(orig_cx);
 	igSetCursorPosY(orig_cy);
+	const float leaderboard_scales[] = { 0.70f, 0.85f, 1.0f, 1.15f };
+	int leaderboard_size = g->settings_instance.leaderboard_size;
+	if (leaderboard_size < 1 || leaderboard_size > 4) leaderboard_size = 3;
+	float leaderboard_scale = leaderboard_scales[leaderboard_size - 1];
+	if (leaderboard_size != 3) {
+		igSetWindowFontScale(leaderboard_scale);
+		igPushStyleVar_Vec2(ImGuiStyleVar_CellPadding, (ImVec2) { style->CellPadding.x * leaderboard_scale, style->CellPadding.y * leaderboard_scale });
+	}
 
 	float rank_size; ImVec2 clm_txt_size; igCalcTextSize(&clm_txt_size, "10", NULL, 0, 0); rank_size = clm_txt_size.x;
 	float name_size; igCalcTextSize(&clm_txt_size, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", NULL, 0, 0); name_size = clm_txt_size.x;
 	float score_size; igCalcTextSize(&clm_txt_size, "9999999", NULL, 0, 0); score_size = clm_txt_size.x;
 
-	igSetCursorPosX(mww - (rank_size + name_size + score_size + style->FramePadding.x * 9));
+	float leaderboard_x = mww - (rank_size + name_size + score_size + style->FramePadding.x * 9 * leaderboard_scale);
+	igSetCursorPosX(leaderboard_size == 3 ? leaderboard_x : fmaxf(0, leaderboard_x));
 	igBeginTable("LeaderboardTable", 3, ImGuiTableFlags_None, (ImVec2) {}, 0);
 
     igTableSetupColumn("Rank", ImGuiTableColumnFlags_WidthFixed, rank_size, 0);
@@ -198,7 +207,7 @@ void hud(game* g, const input_data* input_data) {
         leaderboard_entry* entry = g->leaderboard + i;
 		ImVec4 textColor = (ImVec4){ g->config.color_groups[entry->cv].x, g->config.color_groups[entry->cv].y, g->config.color_groups[entry->cv].z, 0.8f };
 
-		igPushStyleVar_Vec2(ImGuiStyleVar_CellPadding, (ImVec2) { style->CellPadding.x, style->CellPadding.y - 2 });
+		igPushStyleVar_Vec2(ImGuiStyleVar_CellPadding, (ImVec2) { style->CellPadding.x, style->CellPadding.y - 2 * leaderboard_scale });
 		igTableNextRow(ImGuiTableRowFlags_None, 0);
 		igPopStyleVar(1);
 		igTableSetColumnIndex(0);
@@ -231,6 +240,10 @@ void hud(game* g, const input_data* input_data) {
 	float food_mem = g->renderer->food_renderer->instance_count / (float) MAX_FOOD_RENDER;
 
     igEndTable();
+	if (leaderboard_size != 3) {
+		igPopStyleVar(1);
+		igSetWindowFontScale(1.0f);
+	}
 	igSetCursorPosX(4);
 	igSetCursorPosY(4);
 	ImVec4 bar_col = {}; igImLerp_Vec4(&bar_col, (ImVec4) { 0, 1, 0, 0.5f }, (ImVec4) { 1, 0, 0, 0.5f }, bp_mem);

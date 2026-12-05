@@ -71,6 +71,9 @@ typedef struct settings {
 	float food_scale;
 	float mm_scale;
 	ig_ivec2 window_size;
+	int zoom_sensitivity;
+	int leaderboard_size;
+	int boost_style;
 } settings;
 
 typedef struct game {

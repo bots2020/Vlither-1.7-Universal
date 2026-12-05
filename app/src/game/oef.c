@@ -48,16 +48,13 @@ void oef(game* g, struct mg_connection* c, const input_data* input_data) {
 	}
 
 	if (g->settings_instance.enable_zoom) {
-		if (input_data->m_pressed) {
-			g->config.zoom -= 2 * 0.1f * g->config.gsc;
-		} else if (input_data->n_pressed) {
-			g->config.zoom += 2 * 0.1f * g->config.gsc;
-		}
-
-		g->config.zoom += input_data->mouse_dwheel * 0.1f * g->config.gsc;
-		g->config.zoom = fmaxf(0.1f, fminf(g->config.zoom, 8));
-
-		g->config.gsc += (g->config.zoom - g->config.gsc) * 0.09f * g->config.vfr;
+		float wheel = input_data->mouse_dwheel;
+		if (input_data->n_pressed) wheel += 1.0f;
+		else if (input_data->m_pressed) wheel -= 1.0f;
+		/* Clamp the exponent before expf so even malformed input stays finite. */
+		float exponent = fmaxf(-20.0f, fminf(20.0f, wheel * 0.1f * g->settings_instance.zoom_sensitivity / 100.0f));
+		g->config.zoom = fmaxf(0.025f, fminf(10.0f, g->config.zoom * expf(exponent)));
+		g->config.gsc = g->config.zoom;
 	}
 
 	if (!g->snake_null) {

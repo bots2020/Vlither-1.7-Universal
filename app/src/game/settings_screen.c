@@ -37,7 +37,17 @@ void settings_screen(game* g) {
 	igAlignTextToFramePadding();
 	igText("Zoom");
 	igAlignTextToFramePadding();
+	igText("Zoom sensitivity");
+	igAlignTextToFramePadding();
+	igTextUnformatted(" ", NULL);
+	igAlignTextToFramePadding();
 	igText("Instant gameover");
+	igAlignTextToFramePadding();
+	igText("Leaderboard Size");
+	igAlignTextToFramePadding();
+	igTextUnformatted(" ", NULL);
+	igAlignTextToFramePadding();
+	igText("Boost Style");
 	igNextColumn();
 	
 	igSetNextItemWidth(igGetColumnWidth(1) - style->WindowPadding.x - 5);
@@ -83,10 +93,37 @@ void settings_screen(game* g) {
 		} else {
 			g->config.gsc = g->config.zoom;
 		}
+		save_settings(g);
 	}
+	igBeginDisabled(!g->settings_instance.enable_zoom);
+	igSetNextItemWidth(igGetColumnWidth(1) - style->WindowPadding.x - 5);
+	if (igSliderInt("##zoom_sensitivity", &g->settings_instance.zoom_sensitivity, 25, 300, "%d%%", ImGuiSliderFlags_None))
+		save_settings(g);
+	if (igButton("Reset zoom sensitivity", (ImVec2) { 0, 0 })) {
+		g->settings_instance.zoom_sensitivity = 100;
+		save_settings(g);
+	}
+	igEndDisabled();
 	cx = igGetCursorPosX();
 	igSetCursorPosX(cx + (igGetColumnWidth(1) - style->WindowPadding.x - 5) - igGetFrameHeight());
 	igCheckbox("##instant_gameover", &g->settings_instance.instant_gameover);
+	igSetNextItemWidth(igGetColumnWidth(1) - style->WindowPadding.x - 5);
+	if (igSliderInt("##leaderboard_size", &g->settings_instance.leaderboard_size, 1, 4, "%d", ImGuiSliderFlags_AlwaysClamp))
+		save_settings(g);
+	if (igButton("Reset leaderboard size", (ImVec2) { 0, 0 })) {
+		g->settings_instance.leaderboard_size = 3;
+		save_settings(g);
+	}
+	igSetNextItemWidth(igGetColumnWidth(1) - style->WindowPadding.x - 5);
+	if (igBeginCombo("##boost_style", g->settings_instance.boost_style ? "Simple" : "Normal", ImGuiComboFlags_None)) {
+		if (igSelectable_Bool("Normal", !g->settings_instance.boost_style, ImGuiSelectableFlags_None, (ImVec2) { 0, 0 })) {
+			g->settings_instance.boost_style = 0; save_settings(g); fprintf(stderr, "Boost style changed: Normal\n");
+		}
+		if (igSelectable_Bool("Simple", g->settings_instance.boost_style == 1, ImGuiSelectableFlags_None, (ImVec2) { 0, 0 })) {
+			g->settings_instance.boost_style = 1; save_settings(g); fprintf(stderr, "Boost style changed: Simple\n");
+		}
+		igEndCombo();
+	}
 
 	igColumns(1, NULL, false);
 	igSeparatorText("Player names");
@@ -201,6 +238,7 @@ void settings_screen(game* g) {
 	HOTKEY_INFO("(N)", "Zoom in");
 	HOTKEY_INFO("(K)", "Toggle assist");
 	HOTKEY_INFO("(F11)", "Toggle fullscreen");
+	HOTKEY_INFO("(F2)", "Settings during game");
 	HOTKEY_INFO("(B)", "Toggle big food");
 	HOTKEY_INFO("(S)", "Toggle shadows");
 	HOTKEY_INFO("(H)", "Toggle HUD");

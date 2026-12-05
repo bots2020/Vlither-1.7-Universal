@@ -84,6 +84,28 @@ extern "C" long vl_d3d11_create(void *hwnd, unsigned width, unsigned height, vl_
         vl_d3d11_destroy(d); return hr;
     }
     fprintf(stderr, "Direct3D 11 feature level selecionado: 0x%x%s\n", (unsigned)d->level, requested ? " (diagnostico)" : "");
+    IDXGIDevice *dxgi = NULL;
+    IDXGIAdapter *adapter = NULL;
+    if (SUCCEEDED(d->device->QueryInterface(__uuidof(IDXGIDevice), (void**)&dxgi))) {
+        if (SUCCEEDED(dxgi->GetAdapter(&adapter))) {
+            DXGI_ADAPTER_DESC info = {};
+            if (SUCCEEDED(adapter->GetDesc(&info))) {
+                char name[512] = {};
+                WideCharToMultiByte(CP_UTF8, 0, info.Description, -1, name, sizeof(name), NULL, NULL);
+                fprintf(stderr, "GPU: %s vendor=0x%04x device=0x%04x\n", name, info.VendorId, info.DeviceId);
+            }
+            LARGE_INTEGER version = {};
+            if (SUCCEEDED(adapter->CheckInterfaceSupport(__uuidof(IDXGIDevice), &version)))
+                fprintf(stderr, "Driver: %u.%u.%u.%u\n", (unsigned)((version.HighPart >> 16) & 0xffff), (unsigned)(version.HighPart & 0xffff), (unsigned)((version.LowPart >> 16) & 0xffff), (unsigned)(version.LowPart & 0xffff));
+            else fprintf(stderr, "Driver version: unavailable\n");
+            adapter->Release();
+        }
+        dxgi->Release();
+    }
+    UINT format_support = 0;
+    if (SUCCEEDED(d->device->CheckFormatSupport(DXGI_FORMAT_R8G8B8A8_UNORM, &format_support)))
+        fprintf(stderr, "RGBA8_UNORM format support=0x%x; texture and render target RGBA8_UNORM\n", format_support);
+    fprintf(stderr, "Shaders: %s; blending: SRC_ALPHA/INV_SRC_ALPHA, food: SRC_ALPHA/ONE; compatibility: %s\n", d->level == D3D_FEATURE_LEVEL_9_3 ? "4_0_level_9_3" : "4_0", d->level == D3D_FEATURE_LEVEL_9_3 ? "experimental 9_3" : "standard");
     *out = d;
     return S_OK;
 }

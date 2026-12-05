@@ -4,6 +4,7 @@
 #include "../game/game.h"
 #include "../resource_paths.h"
 #include <math.h>
+#include <stddef.h>
 
 uint8_t* reduce_skin(game* g) {
 	uint8_t* reduced = ig_darray_create(uint8_t);
@@ -164,8 +165,26 @@ void load_settings(game* g) {
 	if (!file) {
 		return;
 	}
-	fread(&g->settings_instance, sizeof(settings), 1, file);
+	/* Read the legacy prefix separately, so a truncated extension is ignored. */
+	size_t prefix = offsetof(settings, zoom_sensitivity);
+	if (fread(&g->settings_instance, 1, prefix, file) == prefix) {
+		int sensitivity;
+		if (fread(&sensitivity, sizeof(sensitivity), 1, file) == 1)
+			g->settings_instance.zoom_sensitivity = sensitivity;
+		int leaderboard_size;
+		if (fread(&leaderboard_size, sizeof(leaderboard_size), 1, file) == 1)
+			g->settings_instance.leaderboard_size = leaderboard_size;
+		int boost_style;
+		if (fread(&boost_style, sizeof(boost_style), 1, file) == 1)
+			g->settings_instance.boost_style = boost_style;
+	}
 	fclose(file);
+	if (g->settings_instance.zoom_sensitivity < 25 || g->settings_instance.zoom_sensitivity > 300)
+		g->settings_instance.zoom_sensitivity = 100;
+	if (g->settings_instance.leaderboard_size < 1 || g->settings_instance.leaderboard_size > 4)
+		g->settings_instance.leaderboard_size = 3;
+	if (g->settings_instance.boost_style < 0 || g->settings_instance.boost_style > 1)
+		g->settings_instance.boost_style = 0;
 
 	g->config.qsm = g->settings_instance.hq ? 1.0f : 1.7f;
 }

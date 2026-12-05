@@ -2,16 +2,29 @@
 #include <stdlib.h>
 #include <string.h>
 #include <graphics/ig_buffer.h>
+#include <stdio.h>
+#include "../launcher_ipc.h"
 
 bp_renderer* bp_renderer_create(ig_context* context, unsigned int max_instances) {
 	bp_renderer* r = malloc(sizeof(bp_renderer));
 	r->instance_count = 0;
+	r->has_simple_boost = 0;
 	r->instances = malloc(max_instances * sizeof(bp_instance));
 
 	VkShaderModule vertex_shader = ig_context_create_shader_from_file(context, "app/res/shaders/bpv.spv");
 	VkShaderModule fragment_shader = ig_context_create_shader_from_file(context, "app/res/shaders/bpf.spv");
 
-	vkCreateGraphicsPipelines(context->device, VK_NULL_HANDLE, 1, &(VkGraphicsPipelineCreateInfo) {
+	VkPipelineColorBlendAttachmentState blend = {
+		.blendEnable = VK_TRUE,
+		.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA,
+		.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA,
+		.colorBlendOp = VK_BLEND_OP_ADD,
+		.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE,
+		.dstAlphaBlendFactor = VK_BLEND_FACTOR_ZERO,
+		.alphaBlendOp = VK_BLEND_OP_ADD,
+		.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT
+	};
+	VkGraphicsPipelineCreateInfo info = {
 		.sType = VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO,
 		.pNext = NULL,
 		.flags = 0,
@@ -149,16 +162,7 @@ bp_renderer* bp_renderer_create(ig_context* context, unsigned int max_instances)
 			.logicOpEnable = VK_FALSE,
 			.logicOp = VK_LOGIC_OP_COPY,
 			.attachmentCount = 1,
-			.pAttachments = &(VkPipelineColorBlendAttachmentState) {
-				.blendEnable = VK_TRUE,
-				.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA,
-				.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA,
-				.colorBlendOp = VK_BLEND_OP_ADD,
-				.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE,
-				.dstAlphaBlendFactor = VK_BLEND_FACTOR_ZERO,
-				.alphaBlendOp = VK_BLEND_OP_ADD,
-				.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT
-			},
+			.pAttachments = &blend,
 			.blendConstants = { 0.0f, 0.0f, 0.0f, 0.0f }
 		},
 		.pDynamicState = &(VkPipelineDynamicStateCreateInfo) {
@@ -176,7 +180,12 @@ bp_renderer* bp_renderer_create(ig_context* context, unsigned int max_instances)
 		.subpass = 0,
 		.basePipelineHandle = VK_NULL_HANDLE,
 		.basePipelineIndex = 0
-	}, NULL, &r->pipeline);
+	};
+	VkResult result = vkCreateGraphicsPipelines(context->device, VK_NULL_HANDLE, 1, &info, NULL, &r->pipeline);
+	if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan snake pipeline creation failed: %d\n", result); exit(VLITHER_EXIT_GRAPHICS_INIT); }
+	blend.dstColorBlendFactor = VK_BLEND_FACTOR_ONE;
+	result = vkCreateGraphicsPipelines(context->device, VK_NULL_HANDLE, 1, &info, NULL, &r->additive_pipeline);
+	if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan boost pipeline creation failed: %d\n", result); exit(VLITHER_EXIT_GRAPHICS_INIT); }
 
 	vkDestroyShaderModule(context->device, fragment_shader, NULL);
 	vkDestroyShaderModule(context->device, vertex_shader, NULL);
@@ -188,19 +197,31 @@ bp_renderer* bp_renderer_create(ig_context* context, unsigned int max_instances)
 
 void bp_renderer_push(bp_renderer* bp_renderer, const bp_instance* bp_instance) {
 	bp_renderer->instances[bp_renderer->instance_count++] = *bp_instance;
+	if (bp_instance->shadow > 1.5f) bp_renderer->has_simple_boost = 1;
 }
 
 void bp_renderer_flush(bp_renderer* bp_renderer, ig_context* context, _ig_frame* frame) {
 	memcpy(bp_renderer->instance_buffer[context->frame_idx].data, bp_renderer->instances, bp_renderer->instance_count * sizeof(bp_instance));
-	vkCmdBindPipeline(frame->cmd_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, bp_renderer->pipeline);
 	vkCmdBindVertexBuffers(frame->cmd_buffer, 1, 1, &bp_renderer->instance_buffer[context->frame_idx].buffer, (VkDeviceSize[]) { 0 });
-	vkCmdDraw(frame->cmd_buffer, 4, bp_renderer->instance_count, 0, 0);
+	if (!bp_renderer->has_simple_boost) {
+		vkCmdBindPipeline(frame->cmd_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, bp_renderer->pipeline);
+		vkCmdDraw(frame->cmd_buffer, 4, bp_renderer->instance_count, 0, 0);
+	} else for (unsigned int start = 0; start < bp_renderer->instance_count;) {
+		int additive = bp_renderer->instances[start].shadow > 1.5f;
+		unsigned int end = start + 1;
+		while (end < bp_renderer->instance_count && (bp_renderer->instances[end].shadow > 1.5f) == additive) end++;
+		vkCmdBindPipeline(frame->cmd_buffer, VK_PIPELINE_BIND_POINT_GRAPHICS, additive ? bp_renderer->additive_pipeline : bp_renderer->pipeline);
+		vkCmdDraw(frame->cmd_buffer, 4, end - start, 0, start);
+		start = end;
+	}
 	bp_renderer->instance_count = 0;
+	bp_renderer->has_simple_boost = 0;
 }
 
 void bp_renderer_destroy(bp_renderer* bp_renderer, ig_context* context) {
 	ig_context_dbuffer_destroy(context, bp_renderer->instance_buffer);
 	vkDestroyPipeline(context->device, bp_renderer->pipeline, NULL);
+	vkDestroyPipeline(context->device, bp_renderer->additive_pipeline, NULL);
 	free(bp_renderer->instances);
 	free(bp_renderer);
 }

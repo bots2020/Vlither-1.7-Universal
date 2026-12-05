@@ -376,6 +376,11 @@ ig_context* ig_context_create(ig_window* window, float resolution, int vsync) {
 			r->queue_family = selected_queue;
 			r->surface_format = formats[selected_format];
 			r->gpu = devices[i];
+			VkFormatProperties texture_props, target_props;
+			vkGetPhysicalDeviceFormatProperties(r->gpu, VK_FORMAT_R8G8B8A8_UNORM, &texture_props);
+			vkGetPhysicalDeviceFormatProperties(r->gpu, r->surface_format.format, &target_props);
+			fprintf(stderr, "GPU vendor=0x%04x device=0x%04x driver raw=0x%08x; shader=SPIR-V Vulkan 1.0\n", device_props.vendorID, device_props.deviceID, device_props.driverVersion);
+			fprintf(stderr, "Texture RGBA8_UNORM optimal features=0x%x; target BGRA8_UNORM features=0x%x colorspace=SRGB_NONLINEAR; blending=SRC_ALPHA/ONE_MINUS_SRC_ALPHA, food=SRC_ALPHA/ONE\n", texture_props.optimalTilingFeatures, target_props.optimalTilingFeatures);
 			printf("selected card: %s, max api version %d.%d.%d, running %d.%d.%d\n", device_props.deviceName,
 				VK_API_VERSION_MAJOR(device_props.apiVersion),
 				VK_API_VERSION_MINOR(device_props.apiVersion),

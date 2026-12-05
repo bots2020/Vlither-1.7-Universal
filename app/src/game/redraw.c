@@ -292,19 +292,33 @@ void redraw(game* g, const input_data* input_data) {
 				float m = o->alive_amt * (1 - o->dead_amt) * fmaxf(0, fminf(1, (o->tsp - o->ssp) / (g->config.nsp3 - o->ssp)));
 				float om = m * 0.37f;
 				float mr = powf(m, 0.5f);
-				float glsz = (1.5f * g->config.gsc * lsz * (1 + (62.0f / 32 - 1) * mr)) * 0.9f;
+				int simple = g->settings_instance.boost_style == 1;
+				float glsz = simple ? (2.0f + mr) * g->config.gsc * lsz : (1.5f * g->config.gsc * lsz * (1 + (62.0f / 32 - 1) * mr)) * 0.9f;
 				float dj = 4;
+				float last_x = 0, last_y = 0;
+				bool have_last = false;
 
 				for (int j = bp - 1; j >= 0; j--) {
 					if (g->config.pbu[j] == 2) {
 						px = (mww2 + ((g->config.pbx[j] - g->config.view_xx) * g->config.gsc));
 						py = (mhh2 + ((g->config.pby[j] - g->config.view_yy) * g->config.gsc));
 						float a = v * mr * .38 * (.6 + .4 * cosf(j / dj - 1.15f * o->sfr));
+						ig_vec3 glow = { 1, 1, 1 };
+						if (simple) {
+							float x = g->config.pbx[j], y = g->config.pby[j];
+							float distance = have_last ? fminf(1.0f, (fabsf(x - last_x) + fabsf(y - last_y)) / 6.0f) : 1.0f;
+							last_x = x; last_y = y; have_last = true;
+							ig_vec3 c = g->config.color_groups[o->skin_data[j % o->skin_data_len]];
+							float mean = (c.x + c.y + c.z) / 3.0f;
+							if (mean <= 24.0f / 255.0f) glow = (ig_vec3) { 90.0f / 255, 90.0f / 255, 90.0f / 255 };
+							else { float k = (120.0f / 255.0f) / mean; glow = (ig_vec3) { fminf(1, c.x * k), fminf(1, c.y * k), fminf(1, c.z * k) }; }
+							a = 2.0f * distance * o->alive_amt * (1 - o->dead_amt) * mr * .38f * (.6f + .4f * cosf(j / dj - 1.15f * o->sfr));
+						}
 						renderer_push_bp(g->renderer, &(bp_instance) {
 							.circ = { .x = px - glsz, .y = py - glsz, .z = 0, .w = glsz * 2 },
 							.ratios = { .x = 0, .y = 1 },
-							.color = { .x = 1, .y = 1, .z = 1, .w = a },
-							.shadow = 1
+							.color = { .x = glow.x, .y = glow.y, .z = glow.z, .w = a },
+							.shadow = simple ? 2 : 1
 						});
 					}
 				}

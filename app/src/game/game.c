@@ -3,6 +3,7 @@
 #include "../networking/util.h"
 #include "prey.h"
 #include "title_screen.h"
+#include "settings_screen.h"
 #include "external/stb/stb_image.h"
 #include "../resource_paths.h"
 #include "../launcher_ipc.h"
@@ -148,6 +149,8 @@ int create_game(int argc, char** argv) {
 			.clk = true,
 			.vsync = true,
 			.enable_zoom = 1,
+			.zoom_sensitivity = 100,
+			.leaderboard_size = 3,
 			.cv = rand() % 9,
 			.cusk = 0,
 			.hq = false,
@@ -186,8 +189,8 @@ int create_game(int argc, char** argv) {
 			.lfvsx = -1,
 			.lfvsy = -1,
 			.lfcv = -1,
-			.zoom = 0.9f * 18.0f / 14.0f,
-			.gsc = 0.9f * 18.0f / 14.0f,
+			.zoom = 1.5f,
+			.gsc = 1.5f,
 			.lag_mult = 1,
 
 			.color_groups = {
@@ -355,6 +358,7 @@ int create_game(int argc, char** argv) {
 	g.settings_instance.exp_ptr = 0;
 
 	load_settings(&g);
+	fprintf(stderr, "Boost style: %s; zoom sensitivity: %d%%; leaderboard size: %d\n", g.settings_instance.boost_style ? "Simple" : "Normal", g.settings_instance.zoom_sensitivity, g.settings_instance.leaderboard_size);
 
 	pthread_mutex_init(&g.render_mutex, NULL);
 	pthread_cond_init(&g.render_cond, NULL);
@@ -503,6 +507,11 @@ int create_game(int argc, char** argv) {
 		input_data.mouse_delta = g.mouse->delta;
 		input_data.mouse_dwheel = g.mouse->dwheel;
 		input_data.btn_down = ig_window_mouse_button_down(g.window, GLFW_MOUSE_BUTTON_LEFT) || ig_window_keyboard_key_down(g.window, GLFW_KEY_SPACE);
+		if (g.connected && ig_keyboard_key_pressed(g.keyboard, GLFW_KEY_F2)) g.show_settings = !g.show_settings;
+		if (g.connected && g.show_settings) {
+			input_data.mouse_dwheel = 0;
+			input_data.btn_down = false;
+		}
 		input_data.k_pressed = ig_keyboard_key_pressed(g.keyboard, GLFW_KEY_K);
 		input_data.m_pressed = ig_keyboard_key_pressed(g.keyboard, GLFW_KEY_M);
 		input_data.n_pressed = ig_keyboard_key_pressed(g.keyboard, GLFW_KEY_N);
@@ -555,6 +564,7 @@ int create_game(int argc, char** argv) {
 			while (!g.frame_write) {
 				pthread_cond_wait(&g.render_cond, &g.render_mutex);
 			}
+			if (g.show_settings) settings_screen(&g);
 			renderer_flush(g.renderer);
 			g.frame_write = 0;
 			pthread_mutex_unlock(&g.render_mutex);

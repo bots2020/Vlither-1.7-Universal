@@ -49,6 +49,7 @@ void vlither_log_init(void) {
 #else
     fprintf(stderr, "\n--- Vlither 1.7 Vulkan startup ---\n");
 #endif
+    fprintf(stderr, "Architecture: %s; compatibility: standard hardware backend\n", sizeof(void*) == 8 ? "x64" : "x86");
     free(path);
 }
 

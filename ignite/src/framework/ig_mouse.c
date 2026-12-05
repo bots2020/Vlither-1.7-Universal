@@ -17,7 +17,7 @@ void mouse_pos_callback(GLFWwindow* window, double x, double y) {
 
 void mouse_wheel_callback(GLFWwindow* window, double x, double y) {
 	user_data* ud = glfwGetWindowUserPointer(window);
-	ud->mouse->dwheel = (float) y;
+	ud->mouse->dwheel += (float) y;
 }
 
 ig_mouse* ig_mouse_create(ig_window* window) {

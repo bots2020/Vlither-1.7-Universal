@@ -17,8 +17,10 @@ typedef struct bp_instance {
 
 typedef struct bp_renderer {
 	unsigned int instance_count;
+	int has_simple_boost;
 	bp_instance* instances;
 	VkPipeline pipeline;
+	VkPipeline additive_pipeline;
 	ig_dbuffer* instance_buffer;
 } bp_renderer;
 
