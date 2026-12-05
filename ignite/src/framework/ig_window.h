@@ -19,6 +19,9 @@ typedef struct ig_window {
 	GLFWwindow* native_handle;
 	ig_ivec2 dim;
 	ig_ivec2 last_dim;
+	ig_ivec2 last_pos;
+	bool fullscreen;
+	bool was_maximized;
 	user_data ud;
 	bool resize_requested;
 } ig_window;

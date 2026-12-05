@@ -14,7 +14,7 @@ ig_window* ig_window_create_asp(float asp_ratio, const char* title, const GLFWim
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-	ig_window* r = (ig_window*) malloc(sizeof(ig_window));
+	ig_window* r = (ig_window*) calloc(1, sizeof(ig_window));
 	if (!r) { glfwTerminate(); return NULL; }
 	r->resize_requested = false;
 	r->ud.window = r;
@@ -53,7 +53,7 @@ ig_window* ig_window_create(const ig_ivec2* dim, const char* title, int full_scr
 	glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);
 	glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
 
-	ig_window* r = (ig_window*) malloc(sizeof(ig_window));
+	ig_window* r = (ig_window*) calloc(1, sizeof(ig_window));
 	if (!r) { glfwTerminate(); return NULL; }
 	r->ud.window = r;
 	r->resize_requested = false;
@@ -62,11 +62,11 @@ ig_window* ig_window_create(const ig_ivec2* dim, const char* title, int full_scr
 	if (!monitors || monitor < 0 || monitor >= monitor_count) { free(r); glfwTerminate(); return NULL; }
 	const GLFWvidmode* vidmode = glfwGetVideoMode(monitors[monitor]);
 	if (!vidmode) { free(r); glfwTerminate(); return NULL; }
-	r->dim = full_screen ? (ig_ivec2) { .x = vidmode->width, .y = vidmode->height } : *dim;
+	r->dim = *dim;
 	r->last_dim.x = r->dim.x;
 	r->last_dim.y = r->dim.y;
 
-	r->native_handle = glfwCreateWindow(r->dim.x, r->dim.y, title, full_screen ? monitors[monitor] : NULL, NULL);
+	r->native_handle = glfwCreateWindow(r->dim.x, r->dim.y, title, NULL, NULL);
 	if (!r->native_handle) { free(r); glfwTerminate(); return NULL; }
 	if (icons && icons_count > 0) {
 		for (int i = 0; i < icons_count; ++i)
@@ -74,9 +74,11 @@ ig_window* ig_window_create(const ig_ivec2* dim, const char* title, int full_scr
 		if (icons_count) glfwSetWindowIcon(r->native_handle, icons_count, icons);
 	}
 	glfwSetFramebufferSizeCallback(r->native_handle, framebuffer_resize_callback);
-	if (!full_screen)
-		glfwSetWindowPos(r->native_handle, (vidmode->width / 2) - (r->dim.x / 2), (vidmode->height / 2) - (r->dim.y / 2));
+	int mx, my;
+	glfwGetMonitorPos(monitors[monitor], &mx, &my);
+	glfwSetWindowPos(r->native_handle, mx + (vidmode->width / 2) - (r->dim.x / 2), my + (vidmode->height / 2) - (r->dim.y / 2));
 	glfwSetWindowUserPointer(r->native_handle, &r->ud);
+	if (full_screen) ig_window_set_fullscreen(r, true);
 
 	return r;
 }
@@ -86,13 +88,47 @@ void ig_window_input(ig_window* window) {
 }
 
 void ig_window_set_fullscreen(ig_window* window, bool fullscreen) {
-	const GLFWvidmode* vidmode = glfwGetVideoMode(glfwGetPrimaryMonitor());
+	if (window->fullscreen == fullscreen) return;
 	if (fullscreen) {
-		window->last_dim.x = window->dim.x;
-		window->last_dim.y = window->dim.y;
-		glfwSetWindowMonitor(window->native_handle, glfwGetPrimaryMonitor(), 0, 0, vidmode->width, vidmode->height, GLFW_DONT_CARE);
+		int x, y, width, height, count;
+		glfwGetWindowPos(window->native_handle, &x, &y);
+		glfwGetWindowSize(window->native_handle, &width, &height);
+		GLFWmonitor** monitors = glfwGetMonitors(&count);
+		GLFWmonitor* selected = NULL;
+		long long best = -1;
+		for (int i = 0; monitors && i < count; ++i) {
+			int mx, my;
+			const GLFWvidmode* mode = glfwGetVideoMode(monitors[i]);
+			if (!mode) continue;
+			glfwGetMonitorPos(monitors[i], &mx, &my);
+			int left = x > mx ? x : mx, top = y > my ? y : my;
+			int right = x + width < mx + mode->width ? x + width : mx + mode->width;
+			int bottom = y + height < my + mode->height ? y + height : my + mode->height;
+			long long area = right > left && bottom > top ? (long long)(right - left) * (bottom - top) : 0;
+			if (area > best) { best = area; selected = monitors[i]; }
+		}
+		if (!selected) return;
+		const GLFWvidmode* mode = glfwGetVideoMode(selected);
+		int mx, my;
+		glfwGetMonitorPos(selected, &mx, &my);
+		window->was_maximized = glfwGetWindowAttrib(window->native_handle, GLFW_MAXIMIZED);
+		if (window->was_maximized) {
+			glfwRestoreWindow(window->native_handle);
+			glfwGetWindowPos(window->native_handle, &x, &y);
+			glfwGetWindowSize(window->native_handle, &width, &height);
+		}
+		window->last_pos = (ig_ivec2) { .x = x, .y = y };
+		window->last_dim = (ig_ivec2) { .x = width, .y = height };
+		window->fullscreen = true;
+		glfwSetWindowAttrib(window->native_handle, GLFW_DECORATED, GLFW_FALSE);
+		glfwSetWindowPos(window->native_handle, mx, my);
+		glfwSetWindowSize(window->native_handle, mode->width, mode->height);
 	} else {
-		glfwSetWindowMonitor(window->native_handle, NULL, (vidmode->width / 2) - (window->last_dim.x / 2), (vidmode->height / 2) - (window->last_dim.y / 2), window->last_dim.x, window->last_dim.y, GLFW_DONT_CARE);
+		window->fullscreen = false;
+		glfwSetWindowAttrib(window->native_handle, GLFW_DECORATED, GLFW_TRUE);
+		glfwSetWindowPos(window->native_handle, window->last_pos.x, window->last_pos.y);
+		glfwSetWindowSize(window->native_handle, window->last_dim.x, window->last_dim.y);
+		if (window->was_maximized) glfwMaximizeWindow(window->native_handle);
 	}
 }
 

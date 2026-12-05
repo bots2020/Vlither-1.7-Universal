@@ -428,8 +428,6 @@ int create_game(int argc, char** argv) {
 		vlither_resource_error("Falha ao criar a janela do Vlither. Consulte o log em %LOCALAPPDATA%\\Vlither\\vlither.log.");
 		return 1;
 	}
-	g.window->last_dim.x = g.settings_instance.window_size.x;
-	g.window->last_dim.y = g.settings_instance.window_size.y;
 
 	g.keyboard = ig_keyboard_create(g.window);
 	g.mouse = ig_mouse_create(g.window);
@@ -597,8 +595,8 @@ int create_game(int argc, char** argv) {
 		vl_launcher_ready();
 
 		if (fullscreen_toggle) {
-			g.settings_instance.fullscreen = !g.settings_instance.fullscreen;
-			ig_window_set_fullscreen(g.window, g.settings_instance.fullscreen);
+			ig_window_set_fullscreen(g.window, !g.window->fullscreen);
+			g.settings_instance.fullscreen = g.window->fullscreen;
 		}
 
 		if (g.window->resize_requested) {
@@ -606,8 +604,9 @@ int create_game(int argc, char** argv) {
 			g.icontext->frame_idx = (g.icontext->frame_idx - 1 + g.icontext->fif) % g.icontext->fif;
 			ig_context_resize(g.icontext, g.window, 1, g.settings_instance.vsync);
 			g.icontext->frame_idx = (g.icontext->frame_idx + 1) % g.icontext->fif;
-			g.settings_instance.window_size.x = g.window->last_dim.x;
-			g.settings_instance.window_size.y = g.window->last_dim.y;
+			if (!g.window->fullscreen && !glfwGetWindowAttrib(g.window->native_handle, GLFW_MAXIMIZED)) {
+				glfwGetWindowSize(g.window->native_handle, &g.settings_instance.window_size.x, &g.settings_instance.window_size.y);
+			}
 		}
 
 		fps++;
