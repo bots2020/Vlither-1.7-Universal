@@ -3,8 +3,8 @@
   "packages": {
     "vulkan-x64": {
       "archive": "vulkan-x64.zip",
-      "sha256": "39a64df5dcc4706f64b278e5e62f7eff0781826abc15981272106947d8e6bbc4",
-      "size": 1379839,
+      "sha256": "b7300cea26ef9826aec14e9fa9deaac8ed3e9aa5ed5554fff32f45d24084cf1b",
+      "size": 1380321,
       "executable": "Vlither-1.7-Vulkan-x64.exe",
       "files": [
         {
@@ -129,8 +129,8 @@
         },
         {
           "path": "Vlither-1.7-Vulkan-x64.exe",
-          "size": 2426880,
-          "sha256": "4953892f6deb7de0eeadf8d3874ae3b9d62d1fc3d08325ddc464228ef3df433f"
+          "size": 2428416,
+          "sha256": "7742b7b679527b2906af96bee2ff386f5dd8b26f0515687baf326e4d967dce76"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -186,8 +186,8 @@
     },
     "vulkan-x86": {
       "archive": "vulkan-x86.zip",
-      "sha256": "591586268c70ec1a327a91200010288668d583a9d442823876103f013196fe08",
-      "size": 2501016,
+      "sha256": "fb004e2695ce3c7e257868c5e37729b914c9bae80f8ca6f23475af3472a0ebe2",
+      "size": 2501636,
       "executable": "Vlither-1.7-Vulkan-x86.exe",
       "files": [
         {
@@ -327,8 +327,8 @@
         },
         {
           "path": "Vlither-1.7-Vulkan-x86.exe",
-          "size": 2508800,
-          "sha256": "3d91849be6a124ce1274de040bf4d1668041975d25faab0f171bdbe27b6a32c6"
+          "size": 2510848,
+          "sha256": "5ca050d18398be9009c1b4438337a984f6ce050713f3ca5cfa6c718f10b8647a"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -384,8 +384,8 @@
     },
     "directx11-x64": {
       "archive": "directx11-x64.zip",
-      "sha256": "23d84e736499ae72b4a74263f4c193d140b6350f35c04a1ccffd720a7edad5dd",
-      "size": 1287509,
+      "sha256": "ccae01c9de0ade963ce1b2284017c8969fb567e2dc9d04c2cccbad90b85a0a2f",
+      "size": 1287777,
       "executable": "Vlither-1.7-DirectX11-x64.exe",
       "files": [
         {
@@ -510,8 +510,8 @@
         },
         {
           "path": "Vlither-1.7-DirectX11-x64.exe",
-          "size": 2250240,
-          "sha256": "58ee576cc32fe6d79bc97b7129d8928cac0b7c8305912068923429285d7f4e35"
+          "size": 2250752,
+          "sha256": "98c2916098c9fb16c24931a5acdb68425e57774a2655998227afe819b0f0d0e7"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -567,8 +567,8 @@
     },
     "directx11-x86": {
       "archive": "directx11-x86.zip",
-      "sha256": "71e608822bc3e0dc5a696919adaf551917317c150c426f982eda9388cdccfe47",
-      "size": 1331461,
+      "sha256": "a424c71b15f60360cdde340225f3844b6e43f1557f850066d929a58d235c163b",
+      "size": 1331714,
       "executable": "Vlither-1.7-DirectX11-x86.exe",
       "files": [
         {
@@ -693,8 +693,8 @@
         },
         {
           "path": "Vlither-1.7-DirectX11-x86.exe",
-          "size": 2466304,
-          "sha256": "3affec4247ae91422d07f9c5f78aebaafdd964b309c1587eaf722e60919eb6d4"
+          "size": 2466816,
+          "sha256": "f3ce9a691793381169d1e547c1699c9cfa77167b566a12c42b12d05ed92602c5"
         },
         {
           "path": "licenses/cimgui.txt",

@@ -4,6 +4,8 @@
 
 void framebuffer_resize_callback(GLFWwindow* window, int width, int height) {
 	user_data* ud = glfwGetWindowUserPointer(window);
+	if (!ud || !ud->window) return;
+	fprintf(stderr, "Janela: framebuffer %dx%d -> %dx%d; fullscreen=%d maximizada=%d minimizada=%d.\n", ud->window->dim.x, ud->window->dim.y, width, height, ud->window->fullscreen, glfwGetWindowAttrib(window, GLFW_MAXIMIZED), glfwGetWindowAttrib(window, GLFW_ICONIFIED));
 	ud->window->dim.x = width;
 	ud->window->dim.y = height;
 	ud->window->resize_requested = true;

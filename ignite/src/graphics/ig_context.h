@@ -59,6 +59,7 @@ typedef struct ig_context {
 	_ig_frame* frames;
 	int frame_idx;
 	unsigned int img_idx;
+	int swapchain_dirty;
 	VkCommandPool cmd_pool;
 	VkCommandBuffer transfer_cmd_buffer;
 	VkFence transfer_fence;

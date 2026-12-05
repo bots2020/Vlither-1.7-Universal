@@ -501,6 +501,19 @@ int create_game(int argc, char** argv) {
 
 	while (!ig_window_closed(g.window) && !g.game_quit) {
 		ig_window_input(g.window);
+		if (glfwGetWindowAttrib(g.window->native_handle, GLFW_ICONIFIED) || g.window->dim.x <= 0 || g.window->dim.y <= 0) {
+			glfwWaitEventsTimeout(0.05);
+			continue;
+		}
+		if (g.window->resize_requested) {
+			g.window->resize_requested = false;
+			ig_context_resize(g.icontext, g.window, 1, g.settings_instance.vsync);
+			if (!g.window->fullscreen && !glfwGetWindowAttrib(g.window->native_handle, GLFW_MAXIMIZED))
+				glfwGetWindowSize(g.window->native_handle, &g.settings_instance.window_size.x, &g.settings_instance.window_size.y);
+		}
+		int frame_begin = ig_context_begin(g.icontext);
+		if (frame_begin == 2) { g.window->resize_requested = true; continue; }
+		if (!frame_begin) { fprintf(stderr, "Falha grafica ao iniciar frame.\n"); exit(VLITHER_EXIT_GRAPHICS_INIT); }
 		renderer_start_imgui_frame(g.renderer);
 
 		input_data.mouse_pos = g.mouse->pos;
@@ -536,10 +549,6 @@ int create_game(int argc, char** argv) {
 			fps = 0;
 		}
 
-		if (!ig_context_begin(g.icontext)) {
-			fprintf(stderr, "Falha grafica ao iniciar frame.\n");
-			exit(VLITHER_EXIT_GRAPHICS_INIT);
-		}
 		pthread_mutex_lock(&g.connecting_mutex);
 		pthread_mutex_lock(&g.msg_mutex);
 		message_queue_render(&g.msg_queue, &g, dt);
@@ -598,7 +607,9 @@ int create_game(int argc, char** argv) {
 
 		ig_keyboard_update(g.keyboard);
 		ig_mouse_update(g.mouse);
-		if (!ig_context_end(g.icontext)) {
+		int frame_end = ig_context_end(g.icontext);
+		if (frame_end == 2) g.window->resize_requested = true;
+		if (!frame_end) {
 			fprintf(stderr, "Falha grafica ao apresentar frame.\n");
 			exit(VLITHER_EXIT_GRAPHICS_INIT);
 		}
@@ -609,15 +620,6 @@ int create_game(int argc, char** argv) {
 			g.settings_instance.fullscreen = g.window->fullscreen;
 		}
 
-		if (g.window->resize_requested) {
-			g.window->resize_requested = false;
-			g.icontext->frame_idx = (g.icontext->frame_idx - 1 + g.icontext->fif) % g.icontext->fif;
-			ig_context_resize(g.icontext, g.window, 1, g.settings_instance.vsync);
-			g.icontext->frame_idx = (g.icontext->frame_idx + 1) % g.icontext->fif;
-			if (!g.window->fullscreen && !glfwGetWindowAttrib(g.window->native_handle, GLFW_MAXIMIZED)) {
-				glfwGetWindowSize(g.window->native_handle, &g.settings_instance.window_size.x, &g.settings_instance.window_size.y);
-			}
-		}
 
 		fps++;
 	}

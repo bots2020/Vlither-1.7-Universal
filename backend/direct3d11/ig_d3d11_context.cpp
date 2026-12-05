@@ -41,10 +41,12 @@ extern "C" void ig_context_finish(ig_context *c) { (void)c; }
 extern "C" void ig_context_resize(ig_context *c, ig_window *window, float resolution, int vsync) {
     c->vsync = vsync;
     if (window->dim.x <= 0 || window->dim.y <= 0) return;
+    fprintf(stderr, "Direct3D 11 %u-bit: redimensionando %dx%d para %dx%d.\n", (unsigned)(sizeof(void*) * 8), c->default_frame.resolution.x, c->default_frame.resolution.y, window->dim.x, window->dim.y);
     long hr = vl_d3d11_resize(c->d3d, window->dim.x, window->dim.y);
     if (FAILED(hr)) { report_error("redimensionamento", hr); exit(EXIT_FAILURE); }
     c->default_frame.resolution.x = (int)(window->dim.x * resolution);
     c->default_frame.resolution.y = (int)(window->dim.y * resolution);
+    fprintf(stderr, "Direct3D 11: swapchain redimensionada.\n");
 }
 extern "C" void ig_context_destroy(ig_context *c) {
     if (c) { vl_d3d11_destroy(c->d3d); free(c); }

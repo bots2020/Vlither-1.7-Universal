@@ -834,7 +834,7 @@ ig_context* ig_context_create(ig_window* window, float resolution, int vsync) {
 		.pNext = NULL,
 		.flags = 0,
 		.surface = r->surface,
-		.minImageCount = capabilities.minImageCount + 1,
+		.minImageCount = capabilities.maxImageCount && capabilities.minImageCount + 1 > capabilities.maxImageCount ? capabilities.maxImageCount : capabilities.minImageCount + 1,
 		.imageFormat = r->surface_format.format,
 		.imageColorSpace = r->surface_format.colorSpace,
 		.imageExtent = r->surface_extent,
@@ -863,10 +863,12 @@ int ig_context_begin(ig_context* context) {
 	_ig_frame* current_frame = context->frames + context->frame_idx;
 	VkResult result = vkWaitForFences(context->device, 1, &current_frame->frame_finished, VK_TRUE, UINT64_MAX);
 	if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan: espera por frame falhou (%d).\n", (int)result); return 0; }
+	result = vkAcquireNextImageKHR(context->device, context->swapchain, UINT64_MAX, current_frame->image_available, VK_NULL_HANDLE, &context->img_idx);
+	if (result == VK_ERROR_OUT_OF_DATE_KHR) { fprintf(stderr, "Vulkan: swapchain desatualizada na aquisicao (%d).\n", (int)result); return 2; }
+	if (result == VK_SUBOPTIMAL_KHR) context->swapchain_dirty = 1;
+	else if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan: aquisicao de imagem falhou (%d).\n", (int)result); return 0; }
 	result = vkResetFences(context->device, 1, &current_frame->frame_finished);
 	if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan: reset do fence falhou (%d).\n", (int)result); return 0; }
-	result = vkAcquireNextImageKHR(context->device, context->swapchain, UINT64_MAX, current_frame->image_available, VK_NULL_HANDLE, &context->img_idx);
-	if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) { fprintf(stderr, "Vulkan: aquisicao de imagem falhou (%d).\n", (int)result); return 0; }
 
 	result = vkResetCommandBuffer(current_frame->cmd_buffer, 0);
 	if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan: reset de comandos falhou (%d).\n", (int)result); return 0; }
@@ -945,10 +947,13 @@ int ig_context_end(ig_context* context) {
 		.pImageIndices = &context->img_idx,
 		.pResults = NULL
 	});
-	if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) { fprintf(stderr, "Vulkan: apresentacao falhou (%d).\n", (int)result); return 0; }
+	if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_SUBOPTIMAL_KHR) {
+		fprintf(stderr, "Vulkan: swapchain requer atualizacao na apresentacao (%d).\n", (int)result);
+		context->swapchain_dirty = 1;
+	} else if (result != VK_SUCCESS) { fprintf(stderr, "Vulkan: apresentacao falhou (%d).\n", (int)result); return 0; }
 
 	context->frame_idx = (context->frame_idx + 1) % context->fif;
-	return 1;
+	return context->swapchain_dirty ? 2 : 1;
 }
 
 void ig_context_finish(ig_context * context) {
@@ -972,18 +977,20 @@ void ig_context_resize(ig_context* context, ig_window* window, float resolution,
 	if (capabilities.currentExtent.width == 0 || capabilities.currentExtent.height == 0)
 		return;
 
-	vkWaitForFences(context->device, 1, &context->frames[context->frame_idx].frame_finished, VK_TRUE, UINT64_MAX);
+	VkResult idle_result = vkDeviceWaitIdle(context->device);
+	if (idle_result != VK_SUCCESS) { fprintf(stderr, "Vulkan: espera para redimensionamento falhou (%d).\n", (int)idle_result); exit(VLITHER_EXIT_GRAPHICS_INIT); }
+	fprintf(stderr, "Vulkan %u-bit: redimensionando %ux%u para %ux%u.\n", (unsigned)(sizeof(void*) * 8), context->surface_extent.width, context->surface_extent.height, capabilities.currentExtent.width, capabilities.currentExtent.height);
 	_ig_context_destroy_frame_data(context);
 	context->surface_extent = capabilities.currentExtent;
 	context->default_frame.resolution.x = window->dim.x * resolution;
 	context->default_frame.resolution.y = window->dim.y * resolution;
 
-	vkCreateSwapchainKHR(context->device, &(VkSwapchainCreateInfoKHR) {
+	VkResult resize_result = vkCreateSwapchainKHR(context->device, &(VkSwapchainCreateInfoKHR) {
 		.sType = VK_STRUCTURE_TYPE_SWAPCHAIN_CREATE_INFO_KHR,
 		.pNext = NULL,
 		.flags = 0,
 		.surface = context->surface,
-		.minImageCount = capabilities.minImageCount + 1,
+		.minImageCount = capabilities.maxImageCount && capabilities.minImageCount + 1 > capabilities.maxImageCount ? capabilities.maxImageCount : capabilities.minImageCount + 1,
 		.imageFormat = context->surface_format.format,
 		.imageColorSpace = context->surface_format.colorSpace,
 		.imageExtent = context->surface_extent,
@@ -999,7 +1006,10 @@ void ig_context_resize(ig_context* context, ig_window* window, float resolution,
 		.oldSwapchain = VK_NULL_HANDLE
 	}, NULL, &context->swapchain);
 
+	if (resize_result != VK_SUCCESS) { fprintf(stderr, "Vulkan: recriacao da swapchain falhou (%d).\n", (int)resize_result); exit(VLITHER_EXIT_GRAPHICS_INIT); }
 	_ig_context_create_frame_data(context);
+	context->swapchain_dirty = 0;
+	fprintf(stderr, "Vulkan: swapchain recriada.\n");
 }
 
 void ig_context_destroy(ig_context* context) {
