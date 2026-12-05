@@ -3,8 +3,8 @@
   "packages": {
     "vulkan-x64": {
       "archive": "vulkan-x64.zip",
-      "sha256": "ad504624118004b478e9be98689352730e8cc1f817a02ec62f13a2bbd4ca58ad",
-      "size": 1376913,
+      "sha256": "39a64df5dcc4706f64b278e5e62f7eff0781826abc15981272106947d8e6bbc4",
+      "size": 1379839,
       "executable": "Vlither-1.7-Vulkan-x64.exe",
       "files": [
         {
@@ -29,8 +29,8 @@
         },
         {
           "path": "app/res/shaders/bpf.spv",
-          "size": 2808,
-          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+          "size": 3392,
+          "sha256": "04eba649227334b26fe9415896a83be5fcf62fe8a368598a13f49f48f298067f"
         },
         {
           "path": "app/res/shaders/bpv.spv",
@@ -129,8 +129,8 @@
         },
         {
           "path": "Vlither-1.7-Vulkan-x64.exe",
-          "size": 2422784,
-          "sha256": "079dc7eb4ab243fb367672126f272bd7350160855acbe238e98c5d0fca5faba0"
+          "size": 2426880,
+          "sha256": "4953892f6deb7de0eeadf8d3874ae3b9d62d1fc3d08325ddc464228ef3df433f"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -186,8 +186,8 @@
     },
     "vulkan-x86": {
       "archive": "vulkan-x86.zip",
-      "sha256": "d992078eab6a3e4ce16c382e133d3b1cbfd85a492c9d77b4354c98647efb7c20",
-      "size": 2498141,
+      "sha256": "591586268c70ec1a327a91200010288668d583a9d442823876103f013196fe08",
+      "size": 2501016,
       "executable": "Vlither-1.7-Vulkan-x86.exe",
       "files": [
         {
@@ -212,8 +212,8 @@
         },
         {
           "path": "app/res/shaders/bpf.spv",
-          "size": 2808,
-          "sha256": "7f6aa2d8f5360255722a7dafaf39463f14f045489b7d866cb20843a3bcd1c531"
+          "size": 3392,
+          "sha256": "04eba649227334b26fe9415896a83be5fcf62fe8a368598a13f49f48f298067f"
         },
         {
           "path": "app/res/shaders/bpv.spv",
@@ -327,8 +327,8 @@
         },
         {
           "path": "Vlither-1.7-Vulkan-x86.exe",
-          "size": 2504192,
-          "sha256": "8d062e53209b99f946a71c3903047a69670ade3b66dec74f961dd4f489374d2d"
+          "size": 2508800,
+          "sha256": "3d91849be6a124ce1274de040bf4d1668041975d25faab0f171bdbe27b6a32c6"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -384,8 +384,8 @@
     },
     "directx11-x64": {
       "archive": "directx11-x64.zip",
-      "sha256": "c7c99e011b3dd5a0f6dd91f8daca00e78edb9ab696d4bccfb6b22f4e469b904c",
-      "size": 1273718,
+      "sha256": "23d84e736499ae72b4a74263f4c193d140b6350f35c04a1ccffd720a7edad5dd",
+      "size": 1287509,
       "executable": "Vlither-1.7-DirectX11-x64.exe",
       "files": [
         {
@@ -397,6 +397,66 @@
           "path": "app/res/fonts/Poppins-Regular.ttf",
           "size": 158240,
           "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 3392,
+          "sha256": "04eba649227334b26fe9415896a83be5fcf62fe8a368598a13f49f48f298067f"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
         },
         {
           "path": "app/res/textures/background.jpg",
@@ -434,14 +494,24 @@
           "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
         },
         {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
           "path": "LICENSE",
           "size": 35149,
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         },
         {
           "path": "Vlither-1.7-DirectX11-x64.exe",
-          "size": 2245120,
-          "sha256": "68fcc23ce67e9ef019736ba0d7011a867d023d77f9e306f310767a5fd26c3e3c"
+          "size": 2250240,
+          "sha256": "58ee576cc32fe6d79bc97b7129d8928cac0b7c8305912068923429285d7f4e35"
         },
         {
           "path": "licenses/cimgui.txt",
@@ -497,8 +567,8 @@
     },
     "directx11-x86": {
       "archive": "directx11-x86.zip",
-      "sha256": "43c7a5efb6936f2f9e36be3c9d1762466fc59cebca6424ca798b67dd108cc6ca",
-      "size": 1317172,
+      "sha256": "71e608822bc3e0dc5a696919adaf551917317c150c426f982eda9388cdccfe47",
+      "size": 1331461,
       "executable": "Vlither-1.7-DirectX11-x86.exe",
       "files": [
         {
@@ -510,6 +580,66 @@
           "path": "app/res/fonts/Poppins-Regular.ttf",
           "size": 158240,
           "sha256": "707fdc5c8bab57a90061c6a8ed7b70d5ffb82fc810e994e79f90bace890c255a"
+        },
+        {
+          "path": "app/res/shaders/bdf.spv",
+          "size": 1016,
+          "sha256": "ede256cd133adc0ab83be6e42da7cb4e1f386cf626ff49b366f6a9d842bcb866"
+        },
+        {
+          "path": "app/res/shaders/bdv.spv",
+          "size": 1828,
+          "sha256": "0e1f5c0d4e9ab62e0e41f55e07608022e5e5328cf217cfb1aefcf731b8d83cc9"
+        },
+        {
+          "path": "app/res/shaders/bpf.spv",
+          "size": 3392,
+          "sha256": "04eba649227334b26fe9415896a83be5fcf62fe8a368598a13f49f48f298067f"
+        },
+        {
+          "path": "app/res/shaders/bpv.spv",
+          "size": 2892,
+          "sha256": "1b67ac5431bbd1c17123f4e5e23cfd9c257d68a4fab35a146febcc9805ac864c"
+        },
+        {
+          "path": "app/res/shaders/foodf.spv",
+          "size": 1328,
+          "sha256": "de754ad64705dfa405896ced3942d9c99569b7de05e37a321c25cdeaba1dd4c7"
+        },
+        {
+          "path": "app/res/shaders/foodv.spv",
+          "size": 2608,
+          "sha256": "cd3ec42fc58014b3c85f121511832e7172094768ad06d991b843a8079e96db5a"
+        },
+        {
+          "path": "app/res/shaders/mmf.spv",
+          "size": 1972,
+          "sha256": "b9162bf2b9ba8b8156d830bb845f5df2a05ecfa43af9ebd78bfd46058fc2b205"
+        },
+        {
+          "path": "app/res/shaders/mmv.spv",
+          "size": 1824,
+          "sha256": "877d973e538550bdcdd4cba6d757d42357e815b547215acd375154a26e1e0780"
+        },
+        {
+          "path": "app/res/shaders/spritef.spv",
+          "size": 828,
+          "sha256": "8b70b19ee27b3c760392e4abfed28c52be461b24a7a4122f1909f58939408485"
+        },
+        {
+          "path": "app/res/shaders/spritev.spv",
+          "size": 2724,
+          "sha256": "519d912868ec86801dee3a529ed572d96fb3f645f0870411fc94d28c93c56706"
+        },
+        {
+          "path": "app/res/shaders/textf.spv",
+          "size": 820,
+          "sha256": "aae40d93662f6c8c01604c9d7a216c52d8e53feaef8171f8a3321f75371e0515"
+        },
+        {
+          "path": "app/res/shaders/textv.spv",
+          "size": 1852,
+          "sha256": "3aa6583802800153b44e0930bcad05e90f5e84d4494a423add71baf7a1056c1c"
         },
         {
           "path": "app/res/textures/background.jpg",
@@ -547,14 +677,24 @@
           "sha256": "aaf8ad967938bbe1957ae5f9f1f4c33ffdc6e83ab3c124931fee03bf7b5368d3"
         },
         {
+          "path": "ignite/res/shaders/swapchainf.spv",
+          "size": 936,
+          "sha256": "124d127d1c404b42672e1808ceeb295c61e8ae3e40e9389c4a7d7f00640b1491"
+        },
+        {
+          "path": "ignite/res/shaders/swapchainv.spv",
+          "size": 1012,
+          "sha256": "61e025c75a362fab65f6b6d4a278b7d93289a676ab2dc4d2a85583a207f5f740"
+        },
+        {
           "path": "LICENSE",
           "size": 35149,
           "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
         },
         {
           "path": "Vlither-1.7-DirectX11-x86.exe",
-          "size": 2459648,
-          "sha256": "6fb8980ce568c8b75cffca19c4a532a2844a2a6c430e3402f6d84f1203c7aeab"
+          "size": 2466304,
+          "sha256": "3affec4247ae91422d07f9c5f78aebaafdd964b309c1587eaf722e60919eb6d4"
         },
         {
           "path": "licenses/cimgui.txt",

@@ -38,6 +38,10 @@ VertexOut bp_vs(BPInput i) {
 }
 float4 bp_ps(VertexOut i) : SV_TARGET {
     float l = length(i.uv * 2 - 1), f = 1 - l;
+    if (i.shadow > 1.5) {
+        float glow = saturate(1 - l / 0.8);
+        return float4(i.color.rgb, i.color.a * 0.2 * (1 - cos(3.14159265359 * glow)));
+    }
     float opacity = smoothstep(0, 0.07, f);
     if (opacity == 0) discard;
     float4 shadow_col = i.color * (f + f * f * f);

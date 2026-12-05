@@ -13,6 +13,7 @@
 #include <cstdio>
 #include "graphics_probe.h"
 #include "payload_generated.h"
+#include "../../app/src/launcher_ipc.h"
 
 static HWND window, info, combo, progress, portable, status_label;
 static HWND button_play, button_folder, button_reset, button_advanced, explanation, logo, title, subtitle;
@@ -176,10 +177,36 @@ static void play() {
     EnableWindow(GetDlgItem(window,100),TRUE); EnableWindow(combo,TRUE); EnableWindow(portable,TRUE);
     if(!installed) {SetWindowTextW(status_label,L"Falha na verificação ou extração.");if(log_file){fwprintf(log_file,L"Falha ao verificar ou extrair arquivos\n");fflush(log_file);} MessageBoxW(window,L"Não foi possível verificar ou extrair os arquivos. Verifique espaço, permissões e integridade.",L"Vlither",MB_ICONERROR);return;}
     SetWindowTextW(status_label,L"Iniciando Vlither..."); UpdateWindow(status_label);
-    std::wstring exe=dir+L"\\"+payloads[i].exe, cmd=L"\""+exe+L"\"";
-    STARTUPINFOW si={}; si.cb=sizeof(si); PROCESS_INFORMATION pi={};
-    if(!CreateProcessW(exe.c_str(),&cmd[0],NULL,NULL,FALSE,0,NULL,dir.c_str(),&si,&pi)) {DWORD e=GetLastError();if(log_file){fwprintf(log_file,L"Falha CreateProcess: %lu\n",e);fflush(log_file);}MessageBoxW(window,L"Não foi possível iniciar o jogo.",L"Vlither",MB_ICONERROR);}
-    else {CloseHandle(pi.hThread);CloseHandle(pi.hProcess);DestroyWindow(window);}
+    for (;;) {
+        wchar_t event_name[96];
+        swprintf(event_name,96,L"Local\\VlitherReady-%lu-%lu",GetCurrentProcessId(),GetTickCount());
+        HANDLE ready=CreateEventW(NULL,TRUE,FALSE,event_name);
+        if(!ready) {MessageBoxW(window,L"Não foi possível preparar a inicialização.",L"Vlither",MB_ICONERROR);return;}
+        std::wstring exe=dir+L"\\"+payloads[i].exe;
+        std::wstring cmd=L"\""+exe+L"\" --vlither-ready-event="+event_name;
+        STARTUPINFOW si={}; si.cb=sizeof(si); PROCESS_INFORMATION pi={};
+        bool started=CreateProcessW(exe.c_str(),&cmd[0],NULL,NULL,FALSE,0,NULL,dir.c_str(),&si,&pi)!=0;
+        bool graphics_failure=!started;
+        if(started) {
+            CloseHandle(pi.hThread);
+            HANDLE handles[]={ready,pi.hProcess};
+            DWORD result=WaitForMultipleObjects(2,handles,FALSE,60000);
+            DWORD code=0;
+            graphics_failure=result==WAIT_OBJECT_0+1 && GetExitCodeProcess(pi.hProcess,&code) && code==VLITHER_EXIT_GRAPHICS_INIT;
+            CloseHandle(pi.hProcess);
+        }
+        CloseHandle(ready);
+        int fallback=i+2;
+        if(graphics_failure && i<2 && compatible(fallback)) {
+            if(log_file){fwprintf(log_file,L"Falha grafica Vulkan; tentando %ls\n",labels[fallback]);fflush(log_file);}
+            SetWindowTextW(status_label,L"Tentando DirectX 11..."); UpdateWindow(status_label);
+            i=fallback;
+            if(!install(i,dir)) {MessageBoxW(window,L"Não foi possível preparar DirectX 11.",L"Vlither",MB_ICONERROR);return;}
+            continue;
+        }
+        if(!started) {MessageBoxW(window,L"Não foi possível iniciar o jogo.",L"Vlither",MB_ICONERROR);return;}
+        DestroyWindow(window); return;
+    }
 }
 static LRESULT CALLBACK proc(HWND h,UINT msg,WPARAM wp,LPARAM lp) {
     if(msg==WM_TIMER && wp==1) {KillTimer(h,1);play();return 0;}

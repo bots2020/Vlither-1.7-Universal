@@ -8,6 +8,11 @@ layout (location = 3) in float in_eye;
 
 void main() {
 	float l = length(out_uv * 2.0 - 1.0);
+	if (in_shadow > 1.5) {
+		float glow = clamp(1.0 - l / 0.8, 0.0, 1.0);
+		color = vec4(out_color.rgb, out_color.a * 0.2 * (1.0 - cos(3.14159265359 * glow)));
+		return;
+	}
 	float f = (1.0 - l);
 	float o = smoothstep(0, 0.07, f);
 	if (o == 0) discard;

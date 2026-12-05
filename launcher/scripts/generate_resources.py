@@ -10,7 +10,7 @@ names = ['vulkan-x64', 'vulkan-x86', 'directx11-x64', 'directx11-x86']
 out = ['// Generated. Do not edit.', '#pragma once', '#include <stdint.h>',
        'struct PayloadFile { const wchar_t *path; unsigned offset, compressed, size; unsigned char sha[32]; };',
        'struct Payload { int resource; const wchar_t *exe; const PayloadFile *files; unsigned count; };']
-rc = [f'1 ICON "{(base / "resources/vlither.ico").as_posix()}"']
+rc = ['1 ICON "launcher/resources/vlither.ico"']
 import zipfile
 for idx, name in enumerate(names):
     p = manifest['packages'][name]
@@ -19,7 +19,7 @@ for idx, name in enumerate(names):
     import hashlib
     if hashlib.sha256(blob).hexdigest() != p['sha256']:
         raise ValueError('Package SHA-256 mismatch: ' + name)
-    rc.append(f'{101+idx} RCDATA "{zip_path.as_posix()}"')
+    rc.append(f'{101+idx} RCDATA "launcher/resources/packages/{p["archive"]}"')
     out.append(f'static const PayloadFile files_{idx}[] = {{')
     with zipfile.ZipFile(zip_path) as z:
         for f in p['files']:

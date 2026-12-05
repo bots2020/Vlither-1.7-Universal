@@ -12,3 +12,8 @@ release/
 
 # ignore zips
 *.zip
+
+# Local runtime state and developer logs (official executables remain tracked).
+*.log
+launcher.ini
+recuperacao-local-antes.zip
